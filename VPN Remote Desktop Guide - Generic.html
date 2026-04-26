@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VPN & Remote Desktop — Connection Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --ink:#1A1A1A;
+    --ink-2:#3A3A38;
+    --rule:#1A1A1A;
+    --muted:#6B6B66;
+    --hairline:#E2E2E2;
+    --panel:#F4F4F4;
+    --accent: #1E90FF;
+    --accent-soft: #E6F2FF;
+    --warn: oklch(0.62 0.14 35);
+    --warn-soft: oklch(0.95 0.04 35);
+    --radius: 5px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#E6E6E6;color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+
+  .page-wrap{display:flex;justify-content:center;padding:24px 16px 48px}
+  .page{
+    width:8.5in;height:11in;
+    background:var(--paper);
+    padding:0.5in 0.55in 0.45in;
+    border:1px solid var(--hairline);
+    display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+
+  /* Header */
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+    display:flex;justify-content:space-between;align-items:center;
+    border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:12px;
+  }
+  .eyebrow .doc-id{color:var(--ink)}
+  h1{
+    font-size:24px;line-height:1.05;font-weight:800;letter-spacing:-0.02em;margin:0 0 4px;
+  }
+  h1 .accent{color:var(--accent)}
+  .lede{
+    font-size:10px;line-height:1.45;color:var(--ink-2);max-width:64ch;margin:0 0 14px;
+  }
+
+  /* Section */
+  .section{margin-top:10px}
+  .section:first-of-type{margin-top:4px}
+  .section-head{
+    display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:baseline;
+    border-top:1px solid var(--rule);padding-top:6px;margin-bottom:6px;
+  }
+  .step-num{
+    font-family:'JetBrains Mono',monospace;font-weight:600;font-size:9px;
+    color:var(--ink);letter-spacing:.1em;
+  }
+  .section-title{
+    font-size:13px;font-weight:700;letter-spacing:-0.01em;margin:0;line-height:1.15;
+  }
+  .section-tag{
+    font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);
+    letter-spacing:.14em;text-transform:uppercase;
+  }
+
+  /* Grids */
+  .grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}
+
+  p{font-size:9.5px;line-height:1.45;color:var(--ink-2);margin:0 0 5px;text-wrap:pretty}
+  p strong{color:var(--ink);font-weight:600}
+
+  /* Link card */
+  .link-card{
+    background:var(--accent-soft);
+    border:1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius:var(--radius);
+    padding:7px 10px;display:flex;flex-direction:column;gap:2px;margin:4px 0;
+  }
+  .link-card .label{
+    font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent);font-weight:600;
+  }
+  .link-card a{
+    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+    color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);
+    padding-bottom:1px;display:inline-block;width:fit-content;word-break:break-all;
+  }
+
+  /* Mono block */
+  .mono-block{
+    background:var(--panel);
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    padding:7px 10px;
+    font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.55;
+    color:var(--ink);
+  }
+  .mono-block .key{color:var(--muted);display:inline-block;width:60px}
+  .mono-block .val{color:var(--ink);font-weight:500}
+  .mono-block .val .accent{color:var(--accent)}
+
+  /* Mock window */
+  .mock{
+    border:1px solid var(--ink);
+    background:#fff;
+    width:100%;
+    aspect-ratio:16/10;
+    display:flex;flex-direction:column;
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .mock .titlebar{
+    height:18px;border-bottom:1px solid var(--ink);
+    display:flex;align-items:center;gap:4px;padding:0 7px;
+    background:var(--panel);
+    font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--ink-2);
+    letter-spacing:.04em;
+  }
+  .mock .dot{width:5px;height:5px;border:1px solid var(--ink);border-radius:50%}
+  .mock .titlebar .title{margin-left:3px;font-weight:500}
+  .mock .body{
+    flex:1;padding:9px;display:flex;flex-direction:column;gap:5px;
+    background:#fff;
+  }
+  .mock .field{
+    height:18px;border:1px solid var(--ink);background:#fff;
+    border-radius:3px;
+    display:flex;align-items:center;padding:0 6px;
+    font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);
+    letter-spacing:.02em;
+  }
+  .mock .field.filled{color:var(--ink);font-weight:500}
+  .mock .field.accent-field{border-color:var(--accent);color:var(--accent);font-weight:600}
+  .mock .row{display:grid;grid-template-columns:50px 1fr;gap:5px;align-items:center;
+    font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--ink-2);}
+  .mock .btn{
+    align-self:flex-end;height:16px;padding:0 8px;border:1px solid var(--ink);
+    border-radius:3px;
+    background:var(--ink);color:var(--paper);
+    font-family:'Inter',sans-serif;font-size:8px;font-weight:600;letter-spacing:.04em;
+    display:inline-flex;align-items:center;
+  }
+  .mock .head-text{
+    font-family:'Inter',sans-serif;font-size:9px;font-weight:600;color:var(--ink);
+  }
+  .mock .small-text{
+    font-family:'Inter',sans-serif;font-size:7.5px;color:var(--muted);
+  }
+
+  .caption{
+    font-family:'JetBrains Mono',monospace;font-size:7.5px;color:var(--muted);
+    letter-spacing:.08em;text-transform:uppercase;margin-top:4px;
+  }
+
+  /* Username format */
+  .format-card{
+    border:1px solid var(--ink);padding:8px 10px;background:#fff;
+    border-radius:var(--radius);
+    display:flex;flex-direction:column;gap:3px;margin-top:4px;
+  }
+  .format-card .lbl{
+    font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .format-card .fmt{
+    font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--ink);
+    letter-spacing:.02em;
+  }
+  .format-card .fmt .domain{
+    background:var(--accent-soft);
+    color:var(--accent);
+    padding:1px 4px;border-radius:2px;
+  }
+  .format-card .ex{
+    font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink-2);
+  }
+  .format-card .ex .domain{color:var(--accent);font-weight:600}
+
+  /* Warn block */
+  .warn-block{
+    background:var(--warn-soft);
+    border-left:3px solid var(--warn);
+    border-radius:var(--radius);
+    padding:8px 12px;
+    margin-top:6px;
+  }
+  .warn-block .warn-title{
+    font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--warn);font-weight:600;margin-bottom:3px;
+  }
+  .warn-block p{color:var(--ink-2);font-size:9px;line-height:1.45;margin-bottom:3px}
+  .warn-block p:last-child{margin-bottom:0}
+
+  /* Inline note */
+  .inline-note{
+    font-size:9px;color:var(--ink-2);line-height:1.4;
+    border-left:2px solid var(--accent);padding:2px 0 2px 8px;margin:5px 0 0;
+  }
+  .inline-note strong{color:var(--ink);font-weight:600}
+
+  /* Black mock */
+  .black-mock{
+    width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--ink);
+    border-radius:var(--radius);
+    display:flex;align-items:center;justify-content:center;
+    color:#3a3a3a;font-family:'JetBrains Mono',monospace;font-size:8px;
+    letter-spacing:.18em;text-transform:uppercase;position:relative;
+    overflow:hidden;
+  }
+
+  /* Footer */
+  .footer{
+    margin-top:auto;border-top:1px solid var(--rule);padding-top:8px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.12em;
+    color:var(--muted);text-transform:uppercase;
+  }
+  .footer .logo-wrap{
+    display:flex;align-items:center;gap:8px;
+  }
+  .footer .logo{
+    height:28px;width:auto;display:block;
+    background:#1A1A1A;
+    padding:3px 6px;
+    border-radius:3px;
+  }
+  .footer .right{display:flex;align-items:center;gap:10px}
+
+  @media print{
+    @page{ size: Letter portrait; margin:0; }
+    html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .page-wrap{padding:0;display:block}
+    .page{
+      width:8.5in;height:11in;
+      border:0;margin:0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+<main class="page">
+
+  <!-- Header -->
+  <div class="eyebrow">
+    <span class="doc-id">IT / Connectivity · v2.0</span>
+    <span>Remote Access Guide</span>
+  </div>
+
+  <h1>VPN &amp; Remote Desktop <span class="accent">Connection Guide</span></h1>
+  <p class="lede">
+    Use this guide to connect to the company network from outside the office. Connect to the VPN first, then open Remote Desktop to access your office computer.
+  </p>
+
+  <!-- Section 1 -->
+  <section class="section">
+    <header class="section-head">
+      <span class="step-num">STEP 01</span>
+      <h2 class="section-title">Open your VPN client</h2>
+      <span class="section-tag">VPN client</span>
+    </header>
+
+    <div class="grid-2">
+      <div>
+        <p>Launch your installed VPN client and enter your password and authenticator code when prompted. Use the connection details provided by your IT team.</p>
+
+        <div class="mono-block">
+          <div><span class="key">Server:</span> <span class="val">[provided by IT]</span></div>
+          <div><span class="key">User:</span> <span class="val">your username</span></div>
+          <div><span class="key">Domain:</span> <span class="val">[provided by IT]</span></div>
+          <div><span class="key">Password:</span> <span class="val">your password</span></div>
+          <div><span class="key">Code:</span> <span class="val"><span class="accent">6-digit authenticator code</span></span></div>
+        </div>
+
+        <div class="inline-note">
+          <strong>Keep your laptop connected to power</strong> — if the device sleeps, the VPN tunnel will disconnect.
+        </div>
+      </div>
+
+      <div>
+        <div class="mock" aria-hidden="true">
+          <div class="titlebar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="title">VPN Client</span>
+          </div>
+          <div class="body">
+            <div class="row"><span>Server</span><div class="field filled">vpn.example.com</div></div>
+            <div class="row"><span>User</span><div class="field filled">username</div></div>
+            <div class="row"><span>Password</span><div class="field">••••••••</div></div>
+            <div class="row"><span>Code</span><div class="field">6-digit code</div></div>
+            <div class="btn" style="margin-top:auto">Connect</div>
+          </div>
+        </div>
+        <div class="caption">Fig. 1 — VPN client login</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="section">
+    <header class="section-head">
+      <span class="step-num">STEP 02</span>
+      <h2 class="section-title">Open Remote Desktop</h2>
+      <span class="section-tag">Username format matters</span>
+    </header>
+
+    <div class="grid-2">
+      <div>
+        <p>Once connected to the VPN, open <strong>Remote Desktop Connection</strong> and enter your credentials. When entering your username, <strong>make sure to include the domain prefix</strong>:</p>
+
+        <div class="format-card">
+          <span class="lbl">Username format</span>
+          <div class="fmt"><span class="domain">domain\</span>yourusername</div>
+          <span class="lbl" style="margin-top:2px">Example</span>
+          <div class="ex"><span class="domain">domain\</span>jsmith</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="mock" aria-hidden="true">
+          <div class="titlebar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="title">Remote Desktop Connection</span>
+          </div>
+          <div class="body">
+            <div class="head-text">Logon settings</div>
+            <div class="row"><span>Computer</span><div class="field filled">your-office-pc</div></div>
+            <div class="row"><span>Username</span><div class="field accent-field">domain\jsmith</div></div>
+            <div class="small-text">You'll be asked for credentials when you connect.</div>
+            <div class="btn" style="margin-top:auto">Connect</div>
+          </div>
+        </div>
+        <div class="caption">Fig. 2 — Note the <strong style="color:var(--accent)">domain\</strong> prefix</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="section">
+    <header class="section-head">
+      <span class="step-num">STEP 03</span>
+      <h2 class="section-title">Black screen issues</h2>
+      <span class="section-tag">Troubleshooting</span>
+    </header>
+
+    <div class="grid-2">
+      <div>
+        <p>If you see a <strong>black screen</strong> when connecting to your Remote Desktop, your office computer will need to be rebooted. Unfortunately there is no alternative way to resolve this.</p>
+
+        <div class="warn-block">
+          <div class="warn-title">Before we reboot</div>
+          <p><strong>Please indicate if it's OK to reboot.</strong> Unsaved data may be lost as a result.</p>
+          <p>We strongly recommend closing all open files and applications before leaving the office whenever possible — that way a reboot is always safe.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="black-mock" aria-hidden="true">
+          <span>black screen — reboot required</span>
+        </div>
+        <div class="caption">Fig. 3 — Black screen on connect = reboot needed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="logo-wrap">
+      <span>IT Department</span>
+    </div>
+    <div class="right">
+      <span>Need help? Contact IT</span>
+      <span>·</span>
+      <span>Updated 2026</span>
+    </div>
+  </footer>
+
+</main>
+</div>
+</body>
+</html>

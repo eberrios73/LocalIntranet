@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f5f7fb;
+    --bg-card: #eef2ff;
+    --text: #0f172a;
+    --text-soft: #64748b;
+    --text-faint: #94a3b8;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 9vh 24px 48px;
+  }
+
+  .stack {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .header h1 {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 0;
+    line-height: 1.05;
+  }
+
+  .header h1 .accent {
+    color: var(--accent);
+  }
+
+  .header p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 14px;
+    letter-spacing: 0.01em;
+  }
+
+  /* Search */
+  .search {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .engine-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .engine-label {
+    margin-right: 6px;
+  }
+
+  .engine-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .engine-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .engine-btn[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 18px;
+    height: 56px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .search-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow);
+  }
+
+  .search-box svg {
+    flex-shrink: 0;
+    color: var(--text-faint);
+  }
+
+  .search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+    height: 100%;
+  }
+
+  .search-box input::placeholder {
+    color: var(--text-faint);
+  }
+
+  .search-box button.go {
+    background: var(--text);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .search-box button.go:hover {
+    background: #1e293b;
+  }
+
+  /* Links section */
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .links-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .links-header .title {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    background: var(--bg-card);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .link-card:hover {
+    border-color: var(--accent);
+    background: #e6edff;
+    transform: translateY(-1px);
+  }
+
+  .link-card .name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .link-card .desc {
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  @media (max-width: 540px) {
+    body { padding-top: 6vh; }
+    .header h1 { font-size: 32px; }
+    .links-grid { grid-template-columns: 1fr; }
+    .engine-row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+  <main class="stack">
+    <div class="header">
+      <h1>Start <span class="accent">here</span></h1>
+      <p id="greeting">Good morning.</p>
+    </div>
+
+    <section class="search" aria-label="Search">
+      <div class="engine-row" role="group" aria-label="Search engine">
+        <span class="engine-label">Engine</span>
+        <button class="engine-btn" data-engine="google" aria-pressed="true">Google</button>
+        <button class="engine-btn" data-engine="bing" aria-pressed="false">Bing</button>
+        <button class="engine-btn" data-engine="ddg" aria-pressed="false">DuckDuckGo</button>
+      </div>
+
+      <form class="search-box" id="searchForm" autocomplete="off">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="q" type="text" placeholder="Search the web..." autofocus aria-label="Search query">
+        <button type="submit" class="go">Search</button>
+      </form>
+    </section>
+
+    <section class="links" aria-label="Quick links">
+      <div class="links-header">
+        <span class="title">Quick Links</span>
+      </div>
+      <div class="links-grid" id="linksGrid">
+        <!-- Links injected by JS so they're easy to edit in one place -->
+      </div>
+    </section>
+
+    <div class="footer">Local Start Page</div>
+  </main>
+
+<script>
+  /* ============================================================
+     EDIT THIS LIST TO CUSTOMIZE LINKS
+     Add, remove, or reorder entries below.
+     ============================================================ */
+  const LINKS = [
+    { name: "VPN Authenticator", desc: "Sign in before opening NetExtender", url: "http://vpnauthenticator.wgitsolutions.com/" },
+    { name: "Webmail",           desc: "Outlook on the web",                  url: "https://outlook.office.com/" },
+    { name: "Microsoft 365",     desc: "Office apps and files",                url: "https://www.office.com/" },
+    { name: "Helpdesk",          desc: "Submit a support ticket",              url: "#" },
+    { name: "Company Intranet",  desc: "News and resources",                   url: "#" },
+    { name: "Password Reset",    desc: "Change your account password",         url: "#" },
+  ];
+
+  /* ============================================================
+     Search engines
+     ============================================================ */
+  const ENGINES = {
+    google: "https://www.google.com/search?q=",
+    bing:   "https://www.bing.com/search?q=",
+    ddg:    "https://duckduckgo.com/?q=",
+  };
+
+  /* ============================================================
+     Engine toggle (persists per browser profile)
+     ============================================================ */
+  const STORAGE_KEY = "start.engine";
+  let currentEngine = localStorage.getItem(STORAGE_KEY) || "google";
+
+  function setEngine(name) {
+    currentEngine = name;
+    localStorage.setItem(STORAGE_KEY, name);
+    document.querySelectorAll(".engine-btn").forEach(btn => {
+      btn.setAttribute("aria-pressed", btn.dataset.engine === name ? "true" : "false");
+    });
+  }
+
+  document.querySelectorAll(".engine-btn").forEach(btn => {
+    btn.addEventListener("click", () => setEngine(btn.dataset.engine));
+  });
+  setEngine(currentEngine);
+
+  /* ============================================================
+     Search submit
+     ============================================================ */
+  document.getElementById("searchForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = document.getElementById("q").value.trim();
+    if (!q) return;
+    window.location.href = ENGINES[currentEngine] + encodeURIComponent(q);
+  });
+
+  /* ============================================================
+     Render links
+     ============================================================ */
+  const grid = document.getElementById("linksGrid");
+  LINKS.forEach(item => {
+    const a = document.createElement("a");
+    a.className = "link-card";
+    a.href = item.url;
+    a.innerHTML = `<span class="name">${item.name}</span><span class="desc">${item.desc}</span>`;
+    grid.appendChild(a);
+  });
+
+  /* ============================================================
+     Time-based greeting
+     ============================================================ */
+  const h = new Date().getHours();
+  const greeting = h < 5 ? "Working late." : h < 12 ? "Good morning." : h < 17 ? "Good afternoon." : h < 21 ? "Good evening." : "Working late.";
+  document.getElementById("greeting").textContent = greeting;
+</script>
+</body>
+</html>
