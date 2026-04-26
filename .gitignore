@@ -8,6 +8,9 @@ desktop.ini
 .idea/
 *.swp
 *.swo
+
+# Temporary uploads
+uploads/
 *~
 
 # Misc
