@@ -1,38 +1,3 @@
-# Claude Code Build Brief
-
-Hand this entire file to Claude Code as the initial prompt. It contains the full repo spec, file contents, and acceptance criteria.
-
----
-
-## Project
-
-**Name:** `gpo-start-page`
-**Goal:** A self-contained local HTML start page deployed to Windows and Mac endpoints via Group Policy, Intune, or Jamf. Sets the browser homepage and new-tab page in Chrome and Edge to a local file containing a search bar (Google / Bing / DuckDuckGo toggle) and a quick links grid. No server, no external dependencies, no telemetry.
-
-**Why local:** Eliminates hosting, network round-trips, and DNS dependencies. The page works even if internal infra is offline.
-
----
-
-## Repo structure to create
-
-```
-gpo-start-page/
-├── README.md
-├── LICENSE
-├── .gitignore
-├── start.html
-├── deploy/
-│   ├── DEPLOYMENT.md
-│   └── gpo-checklist.md
-└── docs/
-    ├── customizing-links.md
-    └── screenshots/        (placeholder, user adds images)
-```
-
----
-
-## File contents
-
 ### `start.html`
 
 Single self-contained HTML file. No external CSS, no external JS, no external fonts. System font stack only. Inline `<style>` and `<script>`. Use the canonical version provided in this repo (do not regenerate from scratch).
